@@ -1,37 +1,97 @@
 # Task Management System
 
-A full-stack task management application built with React, Node.js, Express, and MongoDB.
+A full-stack Task Management System that allows users to securely register, log in, create, manage, and track their daily tasks through an intuitive dashboard.
 
 ## Features
-- User registration and login
-- JWT-protected task APIs
-- Create, edit, delete, and list tasks
-- Task priority: Low, Medium, High
-- Task status: Pending, In Progress, Completed
-- Due dates, search, and filters
-- Dashboard counts for total, pending, in-progress, and completed tasks
-- Password hashing with bcryptjs
-- Basic request validation and login rate limiting
 
-## Requirements
-- Node.js 18+
-- MongoDB local installation or MongoDB Atlas connection string
+- **User Authentication:** Secure registration and login using JWT authentication.
+- **Password Security:** Password hashing using bcryptjs.
+- **Task Management:** Create, view, update, and delete tasks.
+- **Task Priorities:** Categorize tasks as Low, Medium, or High.
+- **Task Status:** Track tasks as Pending, In Progress, or Completed.
+- **Due Dates:** Assign deadlines to tasks.
+- **Search and Filtering:** Search tasks and filter by status and priority.
+- **Dashboard:** View task statistics and progress.
+- **Protected Routes:** Users can access and manage only their own tasks.
+- **Input Validation:** Validate user inputs and handle errors.
 
-## 1. Backend setup
+## Tech Stack
 
-Open a terminal:
+**Frontend**
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- Axios
+- React Router
+- Vite
+
+**Backend**
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT
+- bcryptjs
+
+**Tools**
+- Git
+- GitHub
+- VS Code
+- Postman
+
+## Project Structure
+
+```text
+task-management-system/
+│
+├── backend/
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   └── routes/
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── api.js
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── index.html
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/yatheesha-06/task-management.git
+cd task-management
+```
+
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Copy `.env.example` to `.env` and set your values:
+Create a `.env` file inside the backend folder using `.env.example` as a template.
+
+Configure the environment variables:
 
 ```env
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/task_management_db
-JWT_SECRET=replace_this_with_a_long_random_secret
+JWT_SECRET=your_long_random_secret
 JWT_EXPIRES_IN=1d
 ```
 
@@ -41,11 +101,9 @@ Start the backend:
 npm run dev
 ```
 
-The API runs at `http://localhost:5000`.
+### 3. Frontend Setup
 
-## 2. Frontend setup
-
-Open a second terminal:
+Open a new terminal:
 
 ```bash
 cd frontend
@@ -53,25 +111,63 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal, usually `http://localhost:5173`.
+Open the local URL displayed by Vite, usually:
 
-## API routes
+`http://localhost:5173`
+
+**Prerequisites:** Node.js, npm, and a running MongoDB instance.
+
+## API Endpoints
 
 ### Authentication
-- `POST /api/auth/register` — `{ "name": "...", "email": "...", "password": "..." }`
-- `POST /api/auth/login` — `{ "email": "...", "password": "..." }`
-- `GET /api/auth/me` — authenticated current user
 
-### Tasks (all require `Authorization: Bearer <token>`)
-- `GET /api/tasks` — optional query params: `search`, `status`, `priority`
-- `POST /api/tasks` — create task
-- `GET /api/tasks/:id` — get one task
-- `PUT /api/tasks/:id` — update task
-- `DELETE /api/tasks/:id` — delete task
-- `GET /api/tasks/stats` — task counts
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Log in |
+| GET | `/api/auth/me` | Get current user |
 
-## Security notes
-- Never commit `.env`.
-- Use a unique, long `JWT_SECRET`.
-- This is a learning/resume project, not a production-audited service.
-- For production, add HTTPS, stronger validation, CSRF strategy if using cookies, logging, tests, and deployment-specific security review.
+### Tasks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Get user's tasks |
+| POST | `/api/tasks` | Create a task |
+| GET | `/api/tasks/:id` | Get a specific task |
+| PUT | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+| GET | `/api/tasks/stats` | Get task statistics |
+
+Protected endpoints require a valid JWT token in the Authorization header:
+
+```text
+Authorization: Bearer <your_token>
+```
+
+## Security
+
+- Password hashing with bcryptjs.
+- JWT-based authentication.
+- Protected task management routes.
+- Request rate limiting for login.
+- Environment variables for sensitive configuration.
+- Request body size limits and input validation.
+
+## Future Improvements
+
+- Task reminders and notifications.
+- Drag-and-drop task organization.
+- Team collaboration and task assignment.
+- Deployment with a cloud database.
+- Unit and integration testing.
+
+## Author
+
+**Yatheesha Cheepurupalli**
+
+- GitHub: https://github.com/yatheesha-06
+- Project Repository: https://github.com/yatheesha-06/task-management
+
+---
+
+*Developed as a full-stack web development project to practice authentication, REST API development, database integration, and React application development.*
